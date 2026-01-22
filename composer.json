@@ -1,7 +1,7 @@
 {
-    "name": "calevans/staticforge-theme-fanzine",
+    "name": "calevans/staticforge-template-fanzine",
     "type": "staticforge-theme",
-    "description": "A Brutalist / Punk theme for StaticForge",
+    "description": "A Brutalist / Punk template for StaticForge",
     "license": "MIT",
     "authors": [
         {

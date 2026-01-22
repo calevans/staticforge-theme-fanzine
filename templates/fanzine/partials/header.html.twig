@@ -1,0 +1,12 @@
+<header>
+    <div class="logo">
+        <a href="{{ site_base_url }}">
+            <h1>{{ site_name }}</h1>
+        </a>
+    </div>
+    <nav>
+        {% if menu_top %}
+            {{ menu_top|raw }}
+        {% endif %}
+    </nav>
+</header>

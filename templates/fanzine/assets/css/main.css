@@ -1,0 +1,262 @@
+/* Fanzine Theme - Brutalist / Punk */
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+    --color-bg: #ffffff;
+    --color-text: #000000;
+    --color-accent: #FF00FF;
+    --border-black: 3px solid #000000;
+    --shadow-hard: 5px 5px 0px #000000;
+    --font-heading: 'Rubik Mono One', sans-serif;
+    --font-body: 'Space Mono', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    word-break: break-word;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.25rem; border-bottom: var(--border-black); display: inline-block; }
+h3 { font-size: 1.75rem; }
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--color-accent);
+    font-weight: 700;
+    transition: all 0.1s;
+}
+
+a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-hard);
+    text-decoration: none;
+}
+
+/* Layout Containers */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    border-left: var(--border-black);
+    border-right: var(--border-black);
+    min-height: 100vh;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 19px,
+            #e5e5e5 20px
+        );
+}
+
+/* Header */
+header {
+    background: var(--color-text);
+    color: var(--color-bg);
+    padding: 2rem;
+    border-bottom: var(--border-black);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--color-accent); /* Neon on Black */
+    text-shadow: 2px 2px 0px #fff;
+    transform: rotate(-1deg);
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+header nav a {
+    color: var(--color-bg);
+    text-decoration-color: var(--color-bg);
+}
+
+header nav a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+/* Main Content */
+main {
+    padding: 3rem 2rem;
+}
+
+article {
+    border: var(--border-black);
+    padding: 2rem;
+    margin-bottom: 3rem;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-hard);
+    position: relative;
+}
+
+article header {
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    padding: 0;
+    display: block;
+    margin-bottom: 2rem;
+}
+
+article h1 {
+    font-size: 3.5rem;
+    color: var(--color-text);
+    text-shadow: 3px 3px 0 var(--color-accent);
+    mix-blend-mode: normal;
+}
+
+/* Footer */
+footer {
+    border-top: var(--border-black);
+    background: var(--color-accent);
+    padding: 3rem 2rem;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Images & Media - The "Overlay" effect */
+figure {
+    margin: 2rem 0;
+    border: var(--border-black);
+    padding: 10px;
+    background: #fff;
+    transform: rotate(1deg);
+    box-shadow: var(--shadow-hard);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    filter: grayscale(100%) contrast(120%);
+    display: block;
+}
+
+/* Brutalist "Sticker" effect for meta info */
+.meta {
+    background: var(--color-text);
+    color: var(--color-bg);
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    transform: rotate(-2deg);
+    margin-bottom: 1rem;
+}
+
+/* Mix-Blend and Grid Overlap Specifics */
+.overlap-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .overlap-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .overlap-text-on-image {
+        display: grid;
+        grid-template-areas: "stack";
+    }
+
+    .overlap-text-on-image img {
+        grid-area: stack;
+        width: 100%;
+        opacity: 0.8;
+    }
+
+    .overlap-text-on-image .text-content {
+        grid-area: stack;
+        z-index: 1;
+        align-self: center;
+        justify-self: center;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.9);
+        border: var(--border-black);
+        box-shadow: var(--shadow-hard);
+        mix-blend-mode: normal; /* Exclusion makes it unreadable often, opacity bg helps centered */
+    }
+}
+
+/* Utility Classes */
+.btn {
+    display: inline-block;
+    background: var(--color-bg);
+    border: var(--border-black);
+    color: var(--color-text);
+    padding: 1rem 2rem;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    text-decoration: none;
+    box-shadow: var(--shadow-hard);
+    margin-top: 1rem;
+}
+
+.btn:hover {
+    background: var(--color-accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px #000;
+}
+
+/* Lists */
+ul, ol {
+    border-left: 5px solid var(--color-accent);
+    padding-left: 2rem;
+}
+
+blockquote {
+    border: var(--border-black);
+    padding: 2rem;
+    background: var(--color-accent);
+    font-style: italic;
+    font-weight: bold;
+    margin: 2rem 0;
+    box-shadow: var(--shadow-hard);
+}
+
+code, pre {
+    background: #e0e0e0;
+    font-family: 'Space Mono', monospace;
+}

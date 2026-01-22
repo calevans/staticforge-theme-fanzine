@@ -1,0 +1,29 @@
+{
+    "name": "calevans/staticforge-theme-fanzine",
+    "type": "staticforge-theme",
+    "description": "A Brutalist / Punk theme for StaticForge",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Cal Evans",
+            "email": "cal@calevans.com"
+        }
+    ],
+    "require": {
+        "eicc/staticforge": ">=1.18"
+    },
+    "extra": {
+        "staticforge": {
+            "theme": {
+                "name": "fanzine",
+                "source": "templates"
+            }
+        }
+    },
+    "version": "1.0.0",
+    "config": {
+        "allow-plugins": {
+            "eicc/staticforge-installer": true
+        }
+    }
+}

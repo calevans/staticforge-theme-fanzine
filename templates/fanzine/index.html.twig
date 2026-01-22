@@ -1,0 +1,12 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <section class="home-intro">
+        <article>
+            <h1 style="font-size: 4rem; text-decoration: underline; text-decoration-color: var(--color-accent);">{{ title }}</h1>
+            <div class="content">
+                {{ content|raw }}
+            </div>
+        </article>
+    </section>
+{% endblock %}

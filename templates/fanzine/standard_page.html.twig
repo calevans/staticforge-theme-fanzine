@@ -1,0 +1,16 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <article>
+        <header>
+            <h1 class="page-title">{{ title }}</h1>
+            {% if date %}
+                <div class="meta">PUBLISHED: {{ date }}</div>
+            {% endif %}
+        </header>
+
+        <div class="content">
+            {{ content|raw }}
+        </div>
+    </article>
+{% endblock %}

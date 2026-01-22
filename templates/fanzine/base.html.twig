@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | {{ site_name }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="stylesheet" href="{{ site_base_url }}assets/css/main.css?{{ cache_buster }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% include 'partials/header.html.twig' %}
+
+        <div class="overlap-container">
+            <main>
+                {% block body %}
+                    {{ content|raw }}
+                {% endblock %}
+            </main>
+
+            {% if menu1 %}
+            <aside>
+                <div class="meta">NAVIGATE</div>
+                <nav>
+                    {{ menu1|raw }}
+                </nav>
+            </aside>
+            {% endif %}
+        </div>
+
+        {% include 'partials/footer.html.twig' %}
+    </div>
+</body>
+</html>

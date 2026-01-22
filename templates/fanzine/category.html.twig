@@ -1,0 +1,30 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <article>
+        <header>
+            <h1>Category: {{ title }}</h1>
+        </header>
+
+        <div class="category-list">
+            {#
+               Assuming standard StaticForge/SSG behavior where a listing page
+               might have access to children or a collection.
+               Since specific loop variables weren't provided in the brief,
+               we defer to the 'content' or assume the engine injects the list
+               into 'content' or provides a 'pages' variable.
+            #}
+            {{ content|raw }}
+
+            {% if pages %}
+                <ul>
+                {% for page in pages %}
+                    <li>
+                        <a href="{{ page.url }}">{{ page.title }}</a>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}
